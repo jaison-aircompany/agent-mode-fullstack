@@ -1,53 +1,59 @@
-# Construa aplicações fullstack com o modo agent do GitHub Copilot
+# API de Produtos
 
-<!-- ![](../../actions/workflows/0-start-course.yml/badge.svg?branch=main) -->
-<img src="https://github.com/user-attachments/assets/1b3ea5df-f18d-4ed8-9ae6-f96dc1861818" alt="octofit-tracker" width="300"/>
+API REST de produtos construída com Node.js e Express. Fornece um endpoint para listagem de produtos mockados.
 
-_Construa uma aplicação com o modo agent do GitHub Copilot em menos de uma hora._
+## Stack
 
-## Bem-vindo
+- **Runtime**: Node.js
+- **Framework**: Express 5
+- **CORS**: habilitado para todos os hosts
 
-As pessoas adoram como o GitHub Copilot as ajuda a escrever código mais rápido e com menos erros.
-Mas e se o GitHub pudesse criar uma aplicação multi-camadas com apresentação e APIs baseadas em requisitos escritos em linguagem natural?
-Neste exercício, iremos usar o modo agent do GitHub Copilot para criar uma aplicação completa.
+## Estrutura do projeto
 
-- **Para quem é**: Desenvolvedores intermediários familiarizados com GitHub Copilot, GitHub básico e desenvolvimento web básico
-- **O que você vai aprender**: Apresentaremos o modo agent do GitHub Copilot e como usá-lo para desenvolvimento de aplicações.
-- **O que você vai construir**: Você usará o modo agent do GitHub Copilot para criar uma aplicação de fitness como professor de educação física de uma escola.
-- **Pré-requisitos**: Exercício de Habilidades: <a href="https://github.com/skills/getting-started-with-github-copilot">Começando com GitHub Copilot</a>.
-- **Duração**: Este curso leva menos de uma hora para ser concluído.
+```
+app/backend/
+├── src/
+│   ├── data/
+│   │   └── products.js   # produtos mockados
+│   ├── routes/
+│   │   └── products.js   # rota GET /products
+│   ├── app.js            # configuração do Express e CORS
+│   └── server.js         # entry point
+├── package.json
+└── .gitignore
+```
 
-Neste exercício, você irá:
+## Endpoint
 
-1. Inicializar um ambiente de desenvolvimento pré-configurado para criar uma aplicação multi-camadas.
-2. Fazer prompts no GitHub Copilot Chat e selecionar a aba edit e escolher o modo agent no menu suspenso edit/agent.
-3. Neste exercício utilizaremos principalmente o LLM padrão mais recente.
-4. Experimentar outros modelos LLM para ver diferentes saídas.
-5. Para cada etapa, abra uma nova sessão do Copilot Chat clicando no ícone de mais `+` no painel do Copilot Chat.
+### `GET /products`
 
-### Como iniciar este exercício
+Retorna a lista de todos os produtos.
 
-Simplesmente copie o exercício para sua conta, então dê ao seu Octocat favorito (Mona) **cerca de 20 segundos** para preparar a primeira lição, depois **atualize a página**.
+**Exemplo de resposta:**
 
-[![](https://img.shields.io/badge/Copiar%20Exerc%C3%ADcio-%E2%86%92-1f883d?style=for-the-badge&logo=github&labelColor=197935)](https://github.com/new?template_owner=dev-pods&template_name=agent-mode-fullstack&owner=%40me&name=agent-mode-fullstack&description=Exercicio:+Construa+aplicacoes+com+modo+agent+do+GitHub+Copilot&visibility=public)
+```json
+[
+  { "id": 1, "name": "Notebook Pro", "price": 4999.99 },
+  { "id": 2, "name": "Mouse Sem Fio", "price": 149.90 }
+]
+```
 
-<details>
-<summary>Tendo problemas? 🤷</summary><br/>
+## Como rodar
 
-Ao copiar o exercício, recomendamos as seguintes configurações:
+**Pré-requisitos:** Node.js instalado.
 
-- Para proprietário, escolha sua conta pessoal ou uma organização para hospedar o repositório.
+```bash
+cd app/backend
+npm install
+npm start
+```
 
-- Recomendamos criar um repositório público, pois repositórios privados usarão minutos do Actions.
+O servidor sobe na porta `3000` por padrão. Para usar outra porta, defina a variável de ambiente `PORT`:
 
-Se o exercício não estiver pronto em 20 segundos, verifique a aba "Actions" do seu repositório (ou visite `https://github.com/<SEU-USUARIO>/<SEU-REPO>/actions`).
+```bash
+PORT=8080 npm start
+```
 
-- Verifique se um job está sendo executado. Às vezes simplesmente demora um pouco mais.
+## Licença
 
-- Se a página mostrar um job que falhou, por favor envie uma issue. Legal, você encontrou um bug! 🐛
-
-</details>
-
----
-
-&copy; 2025 GitHub &bull; [Code of Conduct](https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.md) &bull; [MIT License](https://gh.io/mit)
+[MIT](https://gh.io/mit)
